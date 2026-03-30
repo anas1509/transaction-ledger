@@ -1,0 +1,203 @@
+{
+  "info": {
+    "_postman_id": "ce380ce1-6719-4174-b42a-a4945f988391",
+    "name": "transaction-ledger-collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "19653299"
+  },
+  "item": [
+    {
+      "name": "healthCheck",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/transaction-ledger/actuator/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "transaction-ledger",
+            "actuator",
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "registration",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Anas Momani\",\r\n    \"email\": \"anasmomani@gmail.com\",\r\n    \"mobileNumber\": \"00962784563214\",\r\n    \"pwd\":\"Admin@123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/transaction-ledger/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "transaction-ledger",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\": \"anasmomani@gmail.com\",\r\n    \"password\":\"Admin@123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/transaction-ledger/auth/apiLogin",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "transaction-ledger",
+            "auth",
+            "apiLogin"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "getUser",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJSUzIiLCJzdWIiOiJKV1QgVG9rZW4iLCJ1c2VybmFtZSI6ImFuYXNtb21hbmlAZ21haWwuY29tIiwiYXV0aG9yaXRpZXMiOiIiLCJpYXQiOjE3NzQ4NDYyMjQsImV4cCI6MTc3NDg3NjIyNH0.2Fewv5kpxhnX6zQG1ybj16rOmFiSKhxoWrXiQWp9sbA",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/transaction-ledger/auth/user",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "transaction-ledger",
+            "auth",
+            "user"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "createTransaction",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJSUzIiLCJzdWIiOiJKV1QgVG9rZW4iLCJ1c2VybmFtZSI6ImFuYXNtb21hbmlAZ21haWwuY29tIiwiYXV0aG9yaXRpZXMiOiIiLCJpYXQiOjE3NzQ4NDYyMjQsImV4cCI6MTc3NDg3NjIyNH0.2Fewv5kpxhnX6zQG1ybj16rOmFiSKhxoWrXiQWp9sbA",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"amount\": -10.00,\r\n    \"currency\": \"JOD\",\r\n    \"description\": \"test\",\r\n    \"counterPartyIban\": \"AL35202111090000000001234567\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/transaction-ledger/transaction",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "transaction-ledger",
+            "transaction"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "getTransactionsPage",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJSUzIiLCJzdWIiOiJKV1QgVG9rZW4iLCJ1c2VybmFtZSI6ImFuYXNtb21hbmlAZ21haWwuY29tIiwiYXV0aG9yaXRpZXMiOiIiLCJpYXQiOjE3NzQ4NDYyMjQsImV4cCI6MTc3NDg3NjIyNH0.2Fewv5kpxhnX6zQG1ybj16rOmFiSKhxoWrXiQWp9sbA",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"amount\": -10.00,\r\n    \"currency\": \"JOD\",\r\n    \"description\": \"test\",\r\n    \"counterPartyIban\": \"AL35202111090000000001234567\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/transaction-ledger/transaction",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "transaction-ledger",
+            "transaction"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

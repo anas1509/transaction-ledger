@@ -1,0 +1,58 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /transaction-ledger
+
+spring:
+  application:
+    name: transaction-ledger
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/transaction_ledger}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  health:
+    readiness-state:
+      enabled: true
+    liveness-state:
+      enabled: true
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+app:
+  security:
+    jwt-secret-key: ${JWT_SECRET_KEY:}
+    jwt-secret-default-value: "Xl8XqtEzlI7dUmUVamWMawHxLlUOuyj0L7fofqvCCWR"
+    jwt-header: "Authorization"
+
+logging:
+  level:
+    transaction-ledger:
+      accounts: DEBUG
+  pattern:
+    level: "%5p [${spring.application.name},%X{trace_id},%X{span_id}]"
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: "Transaction Ledger Service"
+    version: "1.0.0"
